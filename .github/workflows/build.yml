@@ -5,7 +5,11 @@ on:
     paths: ['packages.txt']
   workflow_dispatch:
   schedule:
-    - cron: '0 */12 * * *'
+    - cron: '0 21 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -76,6 +80,7 @@ jobs:
             else
               echo "UYARI: $pkg derlenemedi, geciliyor..."
             fi
+            rm -rf /build/*
           done < "$GITHUB_WORKSPACE/packages.txt"
 
       - name: Mimari Deposuna (base-vX) Yukle ve DB Guncelle
